@@ -1,0 +1,1247 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url(familjen.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --steel: #111513;
+  --day: #ffffff;
+  --mist: #eef1ee;
+  --muted: #404843;
+  --leaf: #a7cc4a;
+  --leaf-hover: #96bc39;
+  --leaf-edge: #5d7a1e;
+  --court: #0e4da4;
+  --pine: #11382a;
+  --prime: #1e2823;
+  --pad: clamp(16px, 4.5vw, 72px);
+  --gap: clamp(48px, 6.5vw, 96px);
+  --frame: 2px solid var(--steel);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  accent-color: var(--court);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--leaf);
+  color: var(--steel);
+}
+
+body {
+  margin: 0;
+  background: var(--day);
+  color: var(--steel);
+  font:
+    500 1.0625rem/1.55 "Familjen Grotesk",
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.75rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+p {
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 2px;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ic {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:focus-visible {
+  outline: 3px solid var(--court);
+  outline-offset: 3px;
+}
+
+.booking :focus-visible,
+footer :focus-visible,
+.quick :focus-visible {
+  outline-color: var(--leaf);
+}
+
+.padel :focus-visible,
+.golf :focus-visible {
+  outline-color: #ffffff;
+}
+
+.padel .price-sheet :focus-visible,
+.golf .price-sheet :focus-visible,
+.golf .schedule-sheet :focus-visible {
+  outline-color: var(--court);
+}
+
+main:focus {
+  outline: 0;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 8px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: var(--steel);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 22px;
+  border: 2px solid var(--steel);
+  border-radius: 4px;
+  background: var(--leaf);
+  color: var(--steel);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.btn:hover {
+  background: var(--leaf-hover);
+}
+
+.btn:active {
+  translate: 0 1px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+/* Sidhuvud */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px clamp(18px, 2.8vw, 40px);
+  min-height: 74px;
+  padding: 8px var(--pad);
+  background: var(--day);
+  border-bottom: var(--frame);
+}
+
+.logo {
+  display: block;
+  flex: none;
+}
+
+.logo img {
+  width: 136px;
+  margin-left: -4px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 30px);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.head-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.head-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.head-place:hover {
+  color: var(--steel);
+  text-decoration: underline;
+}
+
+.head-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 2px solid var(--steel);
+  border-radius: 4px;
+  background: var(--leaf);
+  color: var(--steel);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.head-cta:hover {
+  background: var(--leaf-hover);
+}
+
+/* Första vyn: hallfönstret + bokningskonsolen */
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.32fr);
+  border-bottom: var(--frame);
+}
+
+.stage-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 56px) var(--pad);
+  background: var(--day);
+}
+
+.stage-copy .lead {
+  margin-top: 18px;
+  font-size: clamp(1.0625rem, 1.35vw, 1.28rem);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.open-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.open-line::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--leaf-edge);
+  flex: none;
+}
+
+.place-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--court);
+}
+
+.stage-photo {
+  position: relative;
+  border-left: var(--frame);
+  background: var(--steel);
+  overflow: hidden;
+}
+
+.stage-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  max-height: 430px;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.stage-photo figcaption {
+  padding: 10px 18px;
+  background: var(--mist);
+  border-top: var(--frame);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+/* Bokningskonsolen */
+.booking {
+  grid-column: 1 / -1;
+  padding: 20px var(--pad);
+  border-top: var(--frame);
+  background: var(--steel);
+  color: #ffffff;
+}
+
+#picker:not([hidden]) {
+  display: grid;
+  gap: 14px;
+}
+
+.picker-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.sports {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid #3c4540;
+  border-radius: 6px;
+  background: #1d2320;
+}
+
+.sports label {
+  position: relative;
+  cursor: pointer;
+}
+
+.booking input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sports span {
+  display: grid;
+  place-items: center;
+  min-width: 96px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.sports label:hover span {
+  background: #2f3733;
+}
+
+.sports input:checked + span {
+  background: var(--leaf);
+  color: var(--steel);
+}
+
+.sports input:focus-visible + span,
+.days input:focus-visible + span {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.price-peek {
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #eef1ee;
+}
+
+.days-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 54px;
+  border: 1px solid #4d5751;
+  border-radius: 4px;
+  background: #1d2320;
+  color: #ffffff;
+}
+
+.day-nav[hidden] {
+  display: none;
+}
+
+.day-nav:hover:enabled {
+  background: #2f3733;
+  border-color: var(--leaf);
+}
+
+.day-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.days {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.days::-webkit-scrollbar {
+  display: none;
+}
+
+.days-wrap[data-more-left="true"][data-more-right="true"] .days {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+
+.days-wrap[data-more-left="false"][data-more-right="true"] .days {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+}
+
+.days-wrap[data-more-left="true"][data-more-right="false"] .days {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 26px);
+  mask-image: linear-gradient(90deg, transparent, #000 26px);
+}
+
+.days label {
+  position: relative;
+  flex: none;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.days span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 54px;
+  height: 60px;
+  padding: 0 8px;
+  border: 1px solid #3c4540;
+  border-radius: 4px;
+  background: #1a201d;
+  color: #ffffff;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  text-align: center;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.days b {
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.days i {
+  font-style: normal;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #c8d2cc;
+}
+
+.days label:hover span {
+  background: #2f3733;
+  border-color: #6b766f;
+}
+
+.days input:checked + span {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--steel);
+}
+
+.days input:checked + span i {
+  color: var(--muted);
+}
+
+.picker-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.go {
+  border-color: var(--leaf);
+}
+
+#status {
+  font-weight: 600;
+  color: #e4eae6;
+  font-variant-numeric: tabular-nums;
+}
+
+.plain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/* Sektioner: Padel & Golf */
+.band {
+  padding: var(--gap) var(--pad);
+  border-bottom: var(--frame);
+}
+
+.padel {
+  background: var(--court);
+  color: #ffffff;
+}
+
+.golf {
+  background: var(--pine);
+  color: #ffffff;
+}
+
+.band-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 32px clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.band-copy .lead {
+  margin-top: 18px;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.48;
+}
+
+.band-copy p + p {
+  margin-top: 14px;
+}
+
+.club-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: var(--frame);
+  background: var(--day);
+  color: var(--steel);
+}
+
+.club-row img {
+  width: 60px;
+  flex: none;
+}
+
+.club-row p {
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.photo-frame {
+  margin-top: 24px;
+  border: var(--frame);
+  background: var(--steel);
+}
+
+.photo-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+/* Vit pris- och schemapanel i stålram */
+.price-sheet,
+.schedule-sheet {
+  padding: clamp(20px, 3vw, 32px);
+  border: var(--frame);
+  background: var(--day);
+  color: var(--steel);
+}
+
+.schedule-sheet {
+  margin-top: 26px;
+}
+
+.price-sheet h3,
+.schedule-sheet h3 {
+  padding-bottom: 14px;
+  border-bottom: var(--frame);
+}
+
+.pricelist > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid #c9cbc3;
+}
+
+.pricelist > div:last-child {
+  border-bottom: var(--frame);
+}
+
+dt,
+dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+dd {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+dt small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Golfens Low/Prime-schema */
+.week {
+  display: grid;
+  grid-template-columns: 2.7em repeat(18, minmax(0, 1fr));
+  gap: 6px 0;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.week b {
+  grid-column: 1;
+  font-size: 0.92rem;
+}
+
+.week i {
+  height: 22px;
+  border: 1px solid var(--day);
+  border-width: 0 1px;
+  border-radius: 3px;
+  background: var(--prime);
+}
+
+.week .low {
+  background: var(--leaf);
+  border: 1px solid var(--leaf-edge);
+}
+
+.week small {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key i {
+  width: 22px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--prime);
+}
+
+.key .low {
+  background: var(--leaf);
+  border: 1px solid var(--leaf-edge);
+}
+
+/* Öppna pass */
+.pass {
+  background: var(--day);
+  color: var(--steel);
+}
+
+.pass-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 32px clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.pass-intro p {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.pass-photo {
+  margin-top: 24px;
+  width: fit-content;
+  max-width: 240px;
+  border: var(--frame);
+  background: var(--mist);
+}
+
+.pass-photo img {
+  width: 240px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+#agenda {
+  list-style: none;
+  border-top: var(--frame);
+}
+
+#agenda li {
+  border-bottom: var(--frame);
+}
+
+#agenda li.empty {
+  padding: 20px 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#agenda a {
+  display: grid;
+  grid-template-columns: 6.4rem 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 18px 4px;
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+#agenda a:hover {
+  background: var(--mist);
+}
+
+#agenda time {
+  grid-row: span 2;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--court);
+  font-variant-numeric: tabular-nums;
+}
+
+#agenda strong {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+#agenda span {
+  grid-column: 2;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#agenda .ic {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+}
+
+/* Företag */
+.work {
+  padding: 0;
+  background: var(--leaf);
+  color: var(--steel);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.work-photo {
+  border-right: var(--frame);
+  background: var(--steel);
+}
+
+.work-photo img {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  object-position: 50% 72%;
+}
+
+.work-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--gap) var(--pad);
+}
+
+.work-copy .lead {
+  margin-top: 16px;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.48;
+}
+
+.work-copy .btn-dark {
+  background: var(--steel);
+  color: #ffffff;
+}
+
+.work-copy .btn-dark:hover {
+  background: #28302c;
+}
+
+.mail-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid var(--steel);
+  border-radius: 4px;
+  background: var(--day);
+  color: var(--steel);
+  font-weight: 700;
+}
+
+.copy-btn:hover {
+  background: var(--mist);
+}
+
+.copy-status {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+/* Sidfot */
+footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 28px;
+  padding: var(--gap) var(--pad) 40px;
+  background: var(--steel);
+  color: #ffffff;
+}
+
+footer h2 {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+footer p {
+  max-width: 28ch;
+  color: #e4eae6;
+}
+
+footer p + p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #c2cbc5;
+}
+
+footer section a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.foot-end {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  padding-top: 28px;
+  border-top: 1px solid #3c4540;
+}
+
+.foot-end .park {
+  width: 200px;
+}
+
+.foot-end .club {
+  width: 82px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-left: auto;
+}
+
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* Fast mobilrad */
+.quick {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .head-place {
+    display: none;
+  }
+
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-photo {
+    border-left: 0;
+    border-top: var(--frame);
+  }
+
+  .stage-photo img {
+    min-height: 220px;
+    max-height: 340px;
+  }
+
+  .band-grid,
+  .pass-grid,
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-photo {
+    border-right: 0;
+    border-bottom: var(--frame);
+  }
+
+  .work-photo img {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    scroll-padding: 16px 0 92px;
+  }
+
+  header {
+    position: static;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-block: 10px 4px;
+  }
+
+  .logo img {
+    width: 118px;
+  }
+
+  .head-right {
+    display: none;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  footer {
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 104px;
+  }
+
+  .foot-links {
+    margin-left: 0;
+  }
+
+  .quick {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 15;
+    display: flex;
+    gap: 10px;
+    padding: 10px var(--pad) max(10px, env(safe-area-inset-bottom));
+    border-top: var(--frame);
+    background: var(--steel);
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .quick .btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 8px 10px;
+    font-size: 0.98rem;
+  }
+
+  .quick.off {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .stage-copy {
+    order: 1;
+    padding-block: 20px 18px;
+  }
+
+  .booking {
+    order: 2;
+    padding-block: 14px;
+  }
+
+  .stage-photo {
+    order: 3;
+  }
+
+  .stage-photo img {
+    min-height: 180px;
+    max-height: 220px;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .stage-copy .lead {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+
+  .stage-meta {
+    margin-top: 12px;
+    gap: 4px 14px;
+  }
+
+  .sports {
+    width: 100%;
+  }
+
+  .sports label {
+    flex: 1;
+  }
+
+  .sports span {
+    min-width: 0;
+    height: 42px;
+  }
+
+  .days-wrap {
+    gap: 6px;
+  }
+
+  .day-nav {
+    width: 36px;
+    height: 52px;
+  }
+
+  .days span {
+    min-width: 48px;
+    height: 54px;
+  }
+
+  .go {
+    width: 100%;
+  }
+
+  .pricelist > div {
+    gap: 12px;
+  }
+
+  dd {
+    font-size: 1rem;
+  }
+
+  #agenda a {
+    grid-template-columns: 5.2rem 1fr auto;
+    gap: 2px 12px;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  nav {
+    gap: 4px;
+  }
+
+  nav a {
+    font-size: 0.875rem;
+  }
+
+  .week {
+    grid-template-columns: 2.4em repeat(18, minmax(0, 1fr));
+  }
+
+  .week small {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

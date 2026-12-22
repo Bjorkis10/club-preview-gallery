@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102420" />
+    <meta name="robots" content="noindex" />
+    <title>Klubbdemo – Designförslag</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+    </svg>
+    <a href="#start" class="skip">Till innehållet</a>
+    <main>
+      <section class="hero" id="hem">
+        <video
+          class="scene active"
+          muted
+          playsinline
+          loop
+          preload="none"
+          poster="spel.jpg"
+          aria-label="Fotomontage från padelbanan och hallen"
+          src="club.mp4"
+        ></video>
+        <header>
+          <a href="#hem" class="brand"
+            ><img src="logo.jpg" width="1181" height="472" alt="Valhall Padel, startsida"
+          /></a>
+          <nav id="nav" aria-label="Huvudmeny">
+            <a href="#utbud">Våra sporter</a><a href="#priser">Priser & kort</a
+            ><a href="#aktiviteter">Aktiviteter</a><a href="#galleri">Galleri</a
+            ><a href="#kontakt">Kontakt</a>
+          </nav>
+          <a class="pill glass" href="https://www.matchi.se/facilities/valhallpadel"
+            >Boka tid <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <button id="menu" aria-label="Meny" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span>
+          </button>
+        </header>
+        <div id="start">
+          <a class="eyebrow location" href="https://maps.app.goo.gl/mPjb78g2uwryp461A"
+            ><svg aria-hidden="true"><use href="#pin" /></svg>Valhall Park, Ängelholm</a
+          >
+          <h1>Valhall <em>Padel</em></h1>
+          <p>
+            <span data-field="intro"
+              >Padel, simulatorgolf och shuffleboard i hjärtat av Valhall Park.</span
+            >
+          </p>
+          <div class="actions">
+            <a class="pill lime" href="https://www.matchi.se/facilities/valhallpadel"
+              >Boka tid <svg aria-hidden="true"><use href="#out" /></svg></a
+            ><a class="more" href="#utbud"
+              >Våra sporter <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="bottom">
+          <a href="#kontakt" id="hours"><i></i><span>Se öppettider</span></a>
+
+          <div class="movie">
+            <button id="play" aria-label="Spela film">▶</button><span>01</span
+            ><progress max="14" value="0" aria-label="Filmförlopp"></progress>02
+          </div>
+        </div>
+      </section>
+      <section class="block choices" id="utbud">
+        <small>På anläggningen</small>
+        <h2>Välj <em>din sport.</em></h2>
+        <div class="tiles">
+          <a class="tile" href="padel.html"
+            ><img loading="lazy" src="spel.jpg" width="900" height="1000" alt="" /><span>01</span>
+            <div>
+              <h3>Padel</h3>
+              9 innebanor · 2 utebanor
+            </div>
+            <svg aria-hidden="true"><use href="#out" /></svg></a
+          ><a class="tile" href="golf.html"
+            ><img loading="lazy" src="golf.jpg" width="900" height="1000" alt="" /><span>02</span>
+            <div>
+              <h3>Golf</h3>
+              3 Trackman iO-simulatorer
+            </div>
+            <svg aria-hidden="true"><use href="#out" /></svg></a
+          ><a class="tile" href="shuffleboard.html"
+            ><img loading="lazy" src="shuffle.jpg" width="900" height="1000" alt="" /><span
+              >03</span
+            >
+            <div>
+              <h3>Shuffleboard</h3>
+              2 bord
+            </div>
+            <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="block events split" id="aktiviteter">
+        <div>
+          <small>Aktiviteter & träning</small>
+          <h2>På <em>gång.</em></h2>
+          <p>
+            Hitta nästa match, även när du saknar spelpartner. Se aktuella platser och anmäl dig i
+            MATCHi.
+          </p>
+          <a class="line" href="https://www.matchi.se/facilities/valhallpadel#activities"
+            >Hela schemat <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <div>
+          <div class="months">
+            <button aria-label="Föregående månad" id="back">←</button
+            ><strong id="month" aria-live="polite"></strong
+            ><button aria-label="Nästa månad" id="forward">→</button>
+          </div>
+          <div id="agenda"></div>
+        </div>
+      </section>
+      <section class="block split prices" id="priser">
+        <div>
+          <small>Medlemskap</small>
+          <h2>Priser <em>& kort</em></h2>
+          <p>
+            Välj sport för att se priser och spelkort. Aktuella tider och villkor hittar du i
+            MATCHi.
+          </p>
+          <a class="line" href="https://www.matchi.se/facilities/valhallpadel#coupons"
+            >Se kort i MATCHi <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <div>
+          <details id="padel" open>
+            <summary>Padel</summary>
+            <p>
+              Spela en timme eller välj månadskort. Kortet täcker din del av banhyran och våra
+              vinnarbanor.
+            </p>
+            <dl>
+              <dt>Strötid</dt>
+              <dd data-field="p0">200 eller 300 kr/tim</dd>
+              <dt>Månadskort</dt>
+              <dd data-field="p1">599 kr/mån</dd>
+            </dl>
+            <a class="pill dark" href="https://www.matchi.se/facilities/valhallpadel?sport=5"
+              >Boka padel <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+            <a class="line" href="https://www.matchi.se/facilities/membership/valhallpadel"
+              >Bli medlem <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </details>
+          <details id="golf">
+            <summary>Golf</summary>
+            <p>
+              Spela inomhus året runt i en av våra tre Trackman iO-simulatorer. Prime gäller alla
+              tider. Low gäller måndag–torsdag 05–16 och 22–23 samt fredag 05–12.
+            </p>
+            <dl>
+              <dt>Strötid</dt>
+              <dd data-field="p2">200 eller 300 kr/tim</dd>
+              <dt>Low · 10 timmar</dt>
+              <dd data-field="p3">1 800 kr</dd>
+              <dt>Prime · 10 timmar</dt>
+              <dd data-field="p4">2 800 kr</dd>
+            </dl>
+            <p>
+              Med månadskort i padel eller juniormedlemskap betalar du 1 500 kr för Low och 2 500 kr
+              för Prime.
+            </p>
+            <a class="pill dark" href="https://www.matchi.se/facilities/valhallpadel?sport=10"
+              >Boka golf <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </details>
+          <details id="shuffleboard">
+            <summary>Shuffleboard</summary>
+            <p>
+              Utmana kompisarna på något av våra två bord. Välj Övrigt i MATCHi för att se priser
+              och lediga tider.
+            </p>
+            <a class="pill dark" href="https://www.matchi.se/facilities/valhallpadel?sport=6"
+              >Se tider för Övrigt <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </details>
+        </div>
+      </section>
+
+      <section class="block gallery" id="galleri">
+        <small>I bild</small>
+        <h2>Inne på <em>banan.</em></h2>
+        <div class="photos">
+          <button>
+            <img
+              src="hall.jpg"
+              loading="lazy"
+              width="800"
+              height="600"
+              alt="Panoramabanorna i hallen"
+            /><span
+              ><svg aria-hidden="true"><use href="#out" /></svg
+            ></span></button
+          ><button>
+            <img
+              src="spelare.jpg"
+              loading="lazy"
+              width="800"
+              height="600"
+              alt="Spel vid nätet"
+            /><span
+              ><svg aria-hidden="true"><use href="#out" /></svg
+            ></span></button
+          ><button>
+            <img src="spel.jpg" loading="lazy" width="800" height="600" alt="På padelbanan" /><span
+              ><svg aria-hidden="true"><use href="#out" /></svg
+            ></span>
+          </button>
+        </div>
+        <dialog aria-label="Bildvisning">
+          <button id="close" aria-label="Stäng">×</button><img alt="" width="1400" height="850" />
+          <div>
+            <button id="prev" aria-label="Föregående bild">←</button><span aria-live="polite"></span
+            ><button id="next" aria-label="Nästa bild">→</button>
+          </div>
+        </dialog>
+      </section>
+      <section class="split block about" id="om">
+        <div class="stats">
+          <strong>11<span>m</span></strong
+          ><small>Fri höjd för din lobb</small>
+        </div>
+        <div>
+          <small>Om Valhall Padel</small>
+          <h2>Elva meter <em>till tak.</em></h2>
+          <p>
+            Här finns plats för höga lobbar. Våra nio panoramabanor ligger i en luftkonditionerad
+            hall med ljuddämpning och gott om utrymme mellan banorna.
+          </p>
+          <p>
+            På sommaren kan du ta med racket ut till någon av parkens två banor. Efter matchen finns
+            grill och sittplatser under tak.
+          </p>
+          <a class="line" href="https://maps.app.goo.gl/mPjb78g2uwryp461A"
+            >Hitta hit <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="block group">
+        <h2>Samla <em>kollegorna.</em></h2>
+        <p>
+          Planerar du en företagsdag eller vill du boka för en större grupp? Mejla önskat datum,
+          antal personer och vad ni vill spela.
+        </p>
+        <a class="pill dark" href="mailto:info@engelholmspadel.se?subject=Gruppbokning"
+          >Fråga om gruppbokning <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </section>
+
+      <section class="partners block" id="partners">
+        <div>
+          <small>Klubb & nätverk</small>
+          <h2>Våra <em>vänner.</em></h2>
+          <a class="line" href="mailto:info@engelholmspadel.se?subject=Sponsorskap"
+            >Bli sponsor <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <a href="https://destinationvalhallpark.se/"
+          ><img
+            alt="Destination Valhall Park"
+            width="1024"
+            height="238"
+            src="park.png"
+            loading="lazy" /></a
+        ><img width="806" height="693" alt="Ängelholms Padelklubb" src="klubb.jpg" loading="lazy" />
+      </section>
+      <footer id="kontakt" class="block">
+        <div>
+          <a class="brand" href="#hem"
+            ><img
+              src="logo.jpg"
+              width="1181"
+              height="472"
+              loading="lazy"
+              alt="Valhall Padel, till toppen"
+          /></a>
+        </div>
+        <div>
+          <small>Kontakt</small><a href="tel:+46708242628">0708-24 26 28</a
+          ><a href="mailto:info@engelholmspadel.se">info@engelholmspadel.se</a>
+        </div>
+        <div>
+          <small>Hitta hit</small>Ekhögsvägen 60<br />262 74 Ängelholm<a
+            href="https://maps.app.goo.gl/mPjb78g2uwryp461A"
+            >Vägbeskrivning <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <div><small>Öppettider</small>Söndag–torsdag 05–23<br />Fredag–lördag 05–20</div>
+        <aside>
+          <a href="https://destinationvalhallpark.se/"
+            >Destination Valhall Park <svg aria-hidden="true"><use href="#out" /></svg></a
+          ><a href="https://www.instagram.com/valhallpadel/"
+            >Instagram <svg aria-hidden="true"><use href="#out" /></svg></a
+          ><a href="https://www.facebook.com/groups/1514622215442037/user/61553301226452/"
+            >Facebook <svg aria-hidden="true"><use href="#out" /></svg></a
+          ><a href="#hem">Till toppen ↑</a>
+        </aside>
+      </footer>
+    </main>
+    <script src="content.js"></script>
+    
+    <script src="app.js"></script>
+  </body>
+</html>
