@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Redaktion · Klubbdemo</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      main {
+        max-width: 970px;
+        margin: auto;
+        padding: 45px 5vw;
+      }
+      h1 {
+        font-size: clamp(42px, 7vw, 85px);
+        margin-bottom: 28px;
+      }
+      h2 {
+        font-size: 30px;
+        margin: 36px 0 16px;
+      }
+      input {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #acbbae;
+        background: white;
+        color: var(--ink);
+        font: inherit;
+        border-radius: 4px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      fieldset,
+      #fields {
+        border: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 0;
+        margin: 20px 0;
+      }
+      fieldset {
+        grid-template-columns: 1fr 1fr 1fr 2fr auto;
+        align-items: end;
+        border-bottom: 1px solid #ccd3ca;
+        padding-bottom: 16px;
+      }
+      #fields label:first-child {
+        grid-column: 1/-1;
+      }
+      button:not(.pill),
+      main a {
+        text-decoration: underline;
+        padding: 10px 0;
+      }
+      main a {
+        display: inline-block;
+      }
+      button:hover,
+      a:hover {
+        color: #467255;
+      }
+      .pill:hover {
+        color: white;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+        margin-top: 24px;
+      }
+      output {
+        display: block;
+        font-weight: 700;
+        margin: 15px 0;
+      }
+      @media (max-width: 750px) {
+        fieldset {
+          grid-template-columns: 1fr 1fr;
+        }
+        fieldset label:first-child,
+        fieldset label:last-of-type {
+          grid-column: 1/-1;
+        }
+        #fields {
+          display: block;
+        }
+        label {
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="index.html">← Visa webbplatsen</a>
+      <h1>Klubbens <em>redaktion</em></h1>
+      <p>
+        Här kan du prova ändringar i din egen webbläsare. Utkastet syns bara i din webbläsare.
+        Andra besökare ser inte dina ändringar.
+      </p>
+      <form>
+        <h2>Startsida och priser</h2>
+        <div id="fields"></div>
+        <h2>Kalender</h2>
+        <p>Ange svensk tid. Kontrollera tiderna i MATCHi före publicering.</p>
+        <div id="rows"></div>
+        <button type="button" id="add">+ Lägg till pass</button>
+        <div class="tools">
+          <button class="pill dark">Spara utkast</button
+          ><button type="button" id="reset">Återställ</button
+          ><button type="button" id="export">Ladda ner content.js</button>
+        </div>
+        <output aria-live="polite"></output>
+      </form>
+      <h2>Lämna över ändringarna</h2>
+      <p>
+        Ladda ner content.js och skicka den till projektansvarig för granskning. Projektansvarig
+        uppdaterar site/content.js, testar och publicerar kundversionen på Cloudflare. Exporten
+        ändrar ingenting på webben.
+      </p>
+    </main>
+    <script src="content.js"></script>
+    <script>
+      const by = (id) => document.getElementById(id);
+      const form = document.querySelector("form"),
+        statusBox = document.querySelector("output");
+      const keys = ["intro", "p0", "p1", "p2", "p3", "p4"];
+      const names = [
+        "Ingress",
+        "Padel · strötid",
+        "Padel · månadskort",
+        "Golf · strötid",
+        "Golf · Low",
+        "Golf · Prime",
+      ];
+      function input(parent, title, value, type = "text") {
+        const label = document.createElement("label"),
+          field = document.createElement("input");
+        label.textContent = title;
+        field.type = type;
+        field.value = value;
+        field.required = true;
+        field.maxLength = 155;
+        label.append(field);
+        parent.append(label);
+        return field;
+      }
+      function addRow(event = ["", "", "", ""]) {
+        const group = document.createElement("fieldset");
+        const controls = ["Datum", "Start", "Slut", "Aktivitet"].map((name, i) =>
+          input(group, name, event[i], ["date", "time", "time", "text"][i]),
+        );
+        group.oninput = () =>
+          controls[2].setCustomValidity(
+            controls[2].value <= controls[1].value ? "Välj en senare sluttid." : "",
+          );
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Ta bort";
+        remove.onclick = () => group.remove();
+        group.append(remove);
+        by("rows").append(group);
+        return controls[0];
+      }
+      // The export format matches site/content.js. Only the local browser reads a draft.
+      function collect() {
+        const data = {};
+        keys.forEach((k) => (data[k] = by(k).value.trim()));
+        data.events = Array.from(document.querySelectorAll("fieldset"), (row) =>
+          Array.from(row.querySelectorAll("input"), (el) => el.value.trim()),
+        ).sort();
+        return data;
+      }
+      let data = window.club;
+      try {
+        data = JSON.parse(localStorage.getItem("club-v2")) || data;
+      } catch {}
+      keys.forEach((key, i) => (input(by("fields"), names[i], data[key]).id = key));
+      data.events.forEach(addRow);
+      by("add").onclick = () => addRow().focus();
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        try {
+          localStorage.setItem("club-v2", JSON.stringify(collect()));
+          statusBox.textContent = "Sparat lokalt. Välj Visa webbplatsen för att se utkastet.";
+        } catch {
+          statusBox.textContent = "Lagring är avstängd. Ladda ner filen i stället.";
+        }
+      };
+      by("reset").onclick = () => {
+        if (confirm("Radera utkastet i den här webbläsaren?")) {
+          localStorage.removeItem("club-v2");
+          location.reload();
+        }
+      };
+      by("export").onclick = () => {
+        if (!form.reportValidity()) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(["window.club = " + JSON.stringify(collect(), null, 2) + ";"], {
+            type: "text/javascript",
+          }),
+        );
+        a.download = "content.js";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+    </script>
+  </body>
+</html>

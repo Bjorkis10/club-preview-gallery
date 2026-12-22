@@ -22,9 +22,11 @@
     a:focus-visible { outline: 3px solid; outline-offset: 6px }
     mark { background: #b6d665; color: inherit; font-size: .85rem; padding: .2rem .55rem; margin-left: .5rem; vertical-align: .15em; display: inline-block }
     main p { color: #454d47; max-width: 48ch }
+    .admin { display: inline-block; margin-top: .75rem; padding: .6rem 1rem; background: #b6d665; font-weight: 650 }
+    .admin:hover { background: #141a16; color: #f5f4ec }
     @media (min-width: 900px) {
-      a:first-child { grid-column: 1/-1; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: end }
-      a:first-child h2 { font-size: 2rem; margin: 0 }
+      main > a:first-child { grid-column: 1/-1; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: end }
+      main > a:first-child h2 { font-size: 2rem; margin: 0 }
     }
   </style>
 </head>
@@ -43,7 +45,7 @@
   <a href="v4/"><img src="bilder/v4.jpg" width="1440" height="900" loading="lazy" alt=""><div><h2>Version 4</h2><p>Fotot från hallen först.</p></div></a>
   <a href="v3/"><img src="bilder/v3.jpg" width="1440" height="900" loading="lazy" alt=""><div><h2>Version 3</h2><p>Padel och golf i fokus.</p></div></a>
   <a href="v2/"><img src="bilder/v2.jpg" width="1440" height="900" loading="lazy" alt=""><div><h2>Version 2</h2><p>Första alternativet till originalet.</p></div></a>
-  <a href="v1/"><img src="bilder/v1.jpg" width="1440" height="900" loading="lazy" alt=""><div><h2>Version 1</h2><p>Originalet, med egna sidor för padel, golf och shuffleboard samt kalender och film.</p></div></a>
+  <div><a href="v1/"><img src="bilder/v1.jpg" width="1440" height="900" loading="lazy" alt=""><div><h2>Version 1</h2><p>Originalet, med egna sidor för padel, golf och shuffleboard samt kalender och film.</p></div></a><a class="admin" href="v1/admin.html">Prova adminpanelen</a></div>
 </main>
 </body>
 </html>
