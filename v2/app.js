@@ -53,7 +53,7 @@ function isHoliday(date) {
 }
 function hoursText({ date, time }) {
   if (isHoliday(date)) return "Helgdag. Se dagens tider i MATCHi.";
-  const end = [5, 6].includes(atNoon(date).getUTCDay()) ? 20 : 23;
+  const end = 23;
   const hour = Number(time.slice(0, 2));
   if (hour < 5) return "Stängt nu. Öppnar 05.00.";
   return hour < end ? `Öppet till ${end}.00 i dag` : "Stängt för i dag";

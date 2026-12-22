@@ -67,7 +67,7 @@ function holiday(date) {
   }[Math.round((atNoon(date) - easter) / 864e5)];
 }
 
-const closes = (date) => ([5, 6].includes(atNoon(date).getUTCDay()) ? 20 : 23);
+const closes = () => 23;
 
 const OPENS = 5;
 const PRICE_CHANGE = 16;

@@ -40,7 +40,7 @@ function holiday(date) {
     39: "Kristi himmelsfärdsdag", 48: "Pingstafton", 49: "Pingstdagen",
   }[Math.round((atNoon(date) - easter) / 864e5)];
 }
-const closes = (date) => ([5, 6].includes(atNoon(date).getUTCDay()) ? 20 : 23);
+const closes = () => 23;
 
 function statusText(date) {
   const now = stockholm();
@@ -128,7 +128,7 @@ function agenda() {
 
 // Low och Prime, [timmar, är Low]. Samma tider som i texten bredvid.
 const weekday = [[11, 1], [6, 0], [1, 1]];
-const week = { Mån: weekday, Tis: weekday, Ons: weekday, Tor: weekday, Fre: [[7, 1], [8, 0]], Lör: [[15, 0]], Sön: [[18, 0]] };
+const week = { Mån: weekday, Tis: weekday, Ons: weekday, Tor: weekday, Fre: [[7, 1], [11, 0]], Lör: [[18, 0]], Sön: [[18, 0]] };
 $("#week").innerHTML =
   Object.entries(week)
     .map(([day, parts]) => `<b>${day}</b>${parts.map(([hours, low]) => `<i style="grid-column:span ${hours}"${low ? ' class="low"' : ""}></i>`).join("")}`)

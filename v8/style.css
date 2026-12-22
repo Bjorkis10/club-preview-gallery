@@ -73,7 +73,6 @@ h1 { font-size: clamp(4rem,7.55vw,8.5rem); margin-left: -.045em }
 .controls button:hover { background: var(--paper); color: var(--ink) }
 aside { min-height: 6rem; border-bottom: 1px solid var(--rule); font-size: clamp(.95rem,1.2vw,1.25rem) }
 aside a { gap: .7em }
-aside span { border-left: 1px solid var(--rule); padding-left: .7em }
 .spread,footer,#grupper { display: grid }
 .spread { grid-template-columns: 1fr 1fr; gap: 10vw; padding: 7vw var(--edge) }
 h2 { font-size: clamp(2.5rem,4.7vw,6rem); margin-bottom: .48em }

@@ -68,7 +68,7 @@ function holiday(date) {
   }[Math.round((atNoon(date) - easter) / 864e5)];
 }
 
-const closes = (date) => ([5, 6].includes(atNoon(date).getUTCDay()) ? 20 : 23);
+const closes = () => 23;
 
 function statusText(date) {
   const now = stockholm();
@@ -235,8 +235,8 @@ const week = {
   Tis: weekday,
   Ons: weekday,
   Tor: weekday,
-  Fre: [[7, 1], [8, 0]],
-  Lör: [[15, 0]],
+  Fre: [[7, 1], [11, 0]],
+  Lör: [[18, 0]],
   Sön: [[18, 0]],
 };
 $("#week").innerHTML =

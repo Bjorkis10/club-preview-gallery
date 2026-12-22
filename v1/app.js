@@ -29,12 +29,11 @@ expandSport(location.hash);
 function updateHours() {
   const time = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Stockholm",
-    weekday: "long",
     hour: "2-digit",
     hourCycle: "h23",
   }).formatToParts(new Date());
   const value = (type) => time.find((part) => part.type === type).value;
-  const end = ["fredag", "lördag"].includes(value("weekday")) ? 20 : 23;
+  const end = 23;
   const hour = Number(value("hour"));
   const open = hour >= 5 && hour < end;
   get("hours").querySelector("span").textContent = open
